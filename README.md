@@ -1,3 +1,5 @@
+<a href="https://www.buymeacoffee.com/Jabbada" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+
 # FlashForge Creator 5 für Home Assistant
 
 Die Integration liest den Druckstatus eines FlashForge Creator 5 oder Creator 5 Pro über die lokale HTTP-Schnittstelle. Sie fragt alle Sensoren gemeinsam alle 15 Sekunden ab.
