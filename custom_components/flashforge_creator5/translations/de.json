@@ -1,0 +1,62 @@
+{
+  "title": "FlashForge Creator 5",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Drucker verbinden",
+        "description": "Aktiviere am Drucker den LAN-Modus und verwende die dort angezeigte Seriennummer und den Check Code.",
+        "data": {
+          "host": "IP-Adresse",
+          "serial_number": "Seriennummer (einschließlich SN)",
+          "check_code": "Check Code"
+        }
+      },
+      "reconfigure": {
+        "title": "Drucker verbinden",
+        "description": "Aktiviere am Drucker den LAN-Modus und verwende die dort angezeigte Seriennummer und den Check Code.",
+        "data": {
+          "host": "IP-Adresse",
+          "serial_number": "Seriennummer (einschließlich SN)",
+          "check_code": "Check Code"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Gib eine gültige IP-Adresse ein.",
+      "invalid_auth": "Prüfe die Seriennummer und den Check Code.",
+      "lan_mode_disabled": "Aktiviere den LAN-Modus am Drucker.",
+      "unsupported_model": "Unterstützt werden der FlashForge Creator 5 und Creator 5 Pro.",
+      "cannot_connect": "Der Drucker liefert keinen Status. Prüfe seine IP-Adresse und die LAN-Verbindung."
+    },
+    "abort": {
+      "already_configured": "Dieser Drucker ist bereits eingerichtet.",
+      "wrong_printer": "Die Seriennummer gehört zu einem anderen Drucker.",
+      "reconfigure_successful": "Die Druckerkonfiguration wurde aktualisiert."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Druckstatus"
+      },
+      "file": {
+        "name": "Druckdatei"
+      },
+      "progress": {
+        "name": "Druckfortschritt"
+      },
+      "remaining": {
+        "name": "Verbleibende Druckzeit"
+      },
+      "bed": {
+        "name": "Druckbetttemperatur"
+      },
+      "tool": {
+        "name": "Temperatur Druckkopf {number}"
+      },
+      "chamber": {
+        "name": "Bauraumtemperatur"
+      }
+    }
+  }
+}

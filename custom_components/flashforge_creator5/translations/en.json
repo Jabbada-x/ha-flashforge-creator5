@@ -1,0 +1,62 @@
+{
+  "title": "FlashForge Creator 5",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect printer",
+        "description": "Enable LAN mode on the printer and use the serial number and check code displayed on it.",
+        "data": {
+          "host": "IP address",
+          "serial_number": "Serial number (including SN)",
+          "check_code": "Check code"
+        }
+      },
+      "reconfigure": {
+        "title": "Connect printer",
+        "description": "Enable LAN mode on the printer and use the serial number and check code displayed on it.",
+        "data": {
+          "host": "IP address",
+          "serial_number": "Serial number (including SN)",
+          "check_code": "Check code"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Enter a valid IP address.",
+      "invalid_auth": "Check the serial number and check code.",
+      "lan_mode_disabled": "Enable LAN mode on the printer.",
+      "unsupported_model": "Only the FlashForge Creator 5 and Creator 5 Pro are supported.",
+      "cannot_connect": "The printer did not return status. Check its IP address and LAN connectivity."
+    },
+    "abort": {
+      "already_configured": "This printer is already configured.",
+      "wrong_printer": "The serial number belongs to a different printer.",
+      "reconfigure_successful": "Printer configuration updated."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Print status"
+      },
+      "file": {
+        "name": "Print file"
+      },
+      "progress": {
+        "name": "Print progress"
+      },
+      "remaining": {
+        "name": "Remaining print time"
+      },
+      "bed": {
+        "name": "Bed temperature"
+      },
+      "tool": {
+        "name": "Tool {number} temperature"
+      },
+      "chamber": {
+        "name": "Chamber temperature"
+      }
+    }
+  }
+}
