@@ -8,7 +8,7 @@ Die Integration liest den Druckstatus eines FlashForge Creator 5 oder Creator 5 
 - Isttemperatur des Druckbetts und der vier Druckköpfe
 - Bauraumtemperatur beim Creator 5 Pro
 
-Version 0.1.0 ist für die Überwachung ausgelegt. Der Fortschritt entspricht der vom Drucker gemeldeten Position in der Druckdatei. Die Restzeit hängt von Firmware und Auftragsdaten ab.
+Die Integration ist für die Überwachung ausgelegt. Der Fortschritt entspricht der vom Drucker gemeldeten Position in der Druckdatei. Die Restzeit hängt von Firmware und Auftragsdaten ab.
 
 ## Einrichtung
 
