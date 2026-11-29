@@ -28,7 +28,7 @@ Bei neuer IP-Adresse oder geändertem Check Code in der Integrationskachel **⋮
 Das Projekt liegt im öffentlichen Repository [Jabbada-x/ha-flashforge-creator5](https://github.com/Jabbada-x/ha-flashforge-creator5).
 
 1. Die GitHub-Validierungen ausführen und die Installation über den Repository-Link auf einem Creator 5 prüfen. Für den Marketplace ein vollständiges GitHub-Release mit einem zur Manifestversion passenden Tag erstellen, etwa `v0.1.0`.
-2. Für die öffentliche Aufnahme die Integration bei Home Assistant Brands einreichen, die vorläufige Brands-Ausnahme aus dem Validierungsworkflow entfernen und das Repository zur Aufnahme vorschlagen. Der eingebaute Marketplace nutzt denselben Katalog wie HACS.
+2. Für die öffentliche Aufnahme das Repository nach erfolgreicher HACS- und hassfest-Validierung zur Aufnahme vorschlagen. Der eingebaute Marketplace nutzt denselben Katalog wie HACS.
 
 [HACS-Anforderungen](https://www.hacs.dev/docs/publish/integration/) · [Aufnahme in den HACS-Katalog](https://www.hacs.dev/docs/publish/include/) · [Marketplace-Veröffentlichung](https://contributors.home-assistant.io/marketplace/guides/catalog/)
 
