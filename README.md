@@ -23,8 +23,4 @@ Bei manueller Installation den Ordner `custom_components/flashforge_creator5` na
 
 Bei neuer IP-Adresse oder geändertem Check Code in der Integrationskachel **⋮ → Neu konfigurieren** wählen. Die Seriennummer bleibt die Gerätekennung.
 
-## GitHub und Veröffentlichung
-
-Das Projekt liegt im öffentlichen Repository [Jabbada-x/ha-flashforge-creator5](https://github.com/Jabbada-x/ha-flashforge-creator5).
-
 Die LAN-Schnittstelle basiert auf der öffentlich dokumentierten [Creator-5-API](https://github.com/Parallel-7/flashforge-api-docs/wiki/Creator-5-Series).
