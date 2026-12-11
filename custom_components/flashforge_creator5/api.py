@@ -8,7 +8,7 @@ from typing import Any
 from aiohttp import ClientError, ClientSession, ClientTimeout
 from yarl import URL
 
-from .const import PORT
+from .const import MAX_PREHEAT_CELSIUS, MIN_PREHEAT_CELSIUS, PORT
 
 
 class PrinterError(Exception):
@@ -48,6 +48,8 @@ class PrinterClient:
         """Change one toolhead and verify the printer reports the requested target."""
         if tool not in range(1, 5):
             raise ValueError("Toolhead must be T1 through T4")
+        if type(target) is not int or (target != 0 and not MIN_PREHEAT_CELSIUS <= target <= MAX_PREHEAT_CELSIUS):
+            raise PrinterError("Invalid manual preheat temperature")
         nozzle_targets = [-200] * 4
         nozzle_targets[tool - 1] = target
         detail = await self.get_detail()

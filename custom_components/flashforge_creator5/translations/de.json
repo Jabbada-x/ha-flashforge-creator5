@@ -60,10 +60,15 @@
     },
     "button": {
       "preheat": {
-        "name": "T{number} auf 200 °C vorheizen"
+        "name": "T{number} vorheizen"
       },
       "turn_off": {
         "name": "T{number}-Heizung ausschalten"
+      }
+    },
+    "number": {
+      "preheat_temperature": {
+        "name": "Vorheiztemperatur"
       }
     }
   }

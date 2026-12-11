@@ -12,9 +12,8 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import PrinterCoordinator
 from .api import PrinterError
-from .const import CONF_MODEL, DOMAIN
+from .const import CONF_MODEL, CONF_PREHEAT_TEMPERATURE, DEFAULT_PREHEAT_CELSIUS, DOMAIN
 
-PREHEAT_CELSIUS = 200
 PARALLEL_UPDATES = 1
 
 
@@ -26,9 +25,9 @@ async def async_setup_entry(
     """Expose the manual toolhead controls on the existing printer device."""
     lock = Lock()
     async_add_entities(
-        NozzleButton(entry, lock, tool, action, target)
+        NozzleButton(entry, lock, tool, action)
         for tool in range(1, 5)
-        for action, target in (("preheat", PREHEAT_CELSIUS), ("turn_off", 0))
+        for action in ("preheat", "turn_off")
     )
 
 
@@ -43,12 +42,12 @@ class NozzleButton(CoordinatorEntity[PrinterCoordinator], ButtonEntity):
         lock: Lock,
         tool: int,
         action: str,
-        target: int,
     ) -> None:
         super().__init__(entry.runtime_data)
         self._lock = lock
         self._tool = tool
-        self._target = target
+        self._entry = entry
+        self._preheat = action == "preheat"
         self._attr_translation_key = action
         self._attr_translation_placeholders = {"number": str(tool)}
         self._attr_unique_id = f"{entry.unique_id}_{action}_t{tool}"
@@ -62,8 +61,13 @@ class NozzleButton(CoordinatorEntity[PrinterCoordinator], ButtonEntity):
     async def async_press(self) -> None:
         """Apply the target after a fresh check that the printer is idle."""
         async with self._lock:
+            target = 0
+            if self._preheat:
+                target = self._entry.options.get(
+                    CONF_PREHEAT_TEMPERATURE, DEFAULT_PREHEAT_CELSIUS
+                )
             try:
-                await self.coordinator.client.set_nozzle_target(self._tool, self._target)
+                await self.coordinator.client.set_nozzle_target(self._tool, target)
             except PrinterError as err:
                 raise HomeAssistantError(
                     f"{err}. Check T{self._tool} at the printer panel and turn it off there if needed."

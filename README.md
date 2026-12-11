@@ -27,7 +27,7 @@ Die LAN-Schnittstelle basiert auf der öffentlich dokumentierten [Creator-5-API]
 
 ## Druckköpfe manuell vorheizen
 
-Am Druckergerät in Home Assistant gibt es für T1 bis T4 je eine Schaltfläche zum Vorheizen auf 200 °C und zum Ausschalten der Heizung. Jeder Befehl betrifft nur den ausgewählten Druckkopf und setzt voraus, dass der Drucker frei ist.
+Am Druckergerät in Home Assistant gibt es für T1 bis T4 je eine Schaltfläche zum Vorheizen und zum Ausschalten der Heizung. Über **Vorheiztemperatur** wählst du einen gemeinsamen Sollwert von 150 bis 300 °C. Standard sind 200 °C. Home Assistant speichert den Wert und überträgt ihn erst, wenn du eine Vorheiz-Schaltfläche drückst. Jeder Befehl betrifft nur den ausgewählten Druckkopf und setzt voraus, dass der Drucker frei ist.
 
 Beim Test am Drucker bleiben und am Bedienfeld prüfen, ob der gewählte Druckkopf nach dem Ausschalten wieder einen Sollwert von 0 °C meldet. Bei einem Verbindungsabbruch die Heizung direkt am Drucker ausschalten.
 
