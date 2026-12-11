@@ -44,11 +44,15 @@ class PrinterClient:
             raise PrinterError("Invalid printer status response")
         return detail
 
-    async def set_t1_target(self, target: int) -> None:
-        """Change only T1 and verify the printer reports the requested target."""
+    async def set_nozzle_target(self, tool: int, target: int) -> None:
+        """Change one toolhead and verify the printer reports the requested target."""
+        if tool not in range(1, 5):
+            raise ValueError("Toolhead must be T1 through T4")
+        nozzle_targets = [-200] * 4
+        nozzle_targets[tool - 1] = target
         detail = await self.get_detail()
         if detail["status"].strip().lower() != "ready":
-            raise PrinterError("The printer must be idle before changing T1")
+            raise PrinterError(f"The printer must be idle before changing T{tool}")
         await self._post(
             "/control",
             payload={
@@ -58,7 +62,7 @@ class PrinterClient:
                     "rightNozzle": -200,
                     "leftNozzle": -200,
                     "chamber": -200,
-                    "nozzles": [target, -200, -200, -200],
+                    "nozzles": nozzle_targets,
                 },
             },
         )
@@ -69,11 +73,11 @@ class PrinterClient:
             if (
                 isinstance(targets, list)
                 and len(targets) == 4
-                and type(targets[0]) in (int, float)
-                and targets[0] == target
+                and type(targets[tool - 1]) in (int, float)
+                and targets[tool - 1] == target
             ):
                 return
-        raise PrinterError("The printer did not confirm the requested T1 target")
+        raise PrinterError(f"The printer did not confirm the requested T{tool} target")
 
     async def _post(self, path: str, **fields: Any) -> dict[str, Any]:
         url = URL.build(scheme="http", host=self.host, port=PORT, path=path)
