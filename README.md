@@ -7,8 +7,9 @@ Die Integration liest den Druckstatus eines FlashForge Creator 5 oder Creator 5 
 - Druckstatus, Dateiname, Druckfortschritt und verbleibende Druckzeit
 - Isttemperatur des Druckbetts und der vier Druckköpfe
 - Bauraumtemperatur beim Creator 5 Pro
+- Manuelles Vorheizen und Ausschalten der Heizungen T1 bis T4
 
-Die Integration ist für die Überwachung ausgelegt. Der Fortschritt entspricht der vom Drucker gemeldeten Position in der Druckdatei. Die Restzeit hängt von Firmware und Auftragsdaten ab.
+Der Fortschritt entspricht der vom Drucker gemeldeten Position in der Druckdatei. Die Restzeit hängt von Firmware und Auftragsdaten ab.
 
 ## Einrichtung
 
@@ -24,3 +25,15 @@ Bei manueller Installation den Ordner `custom_components/flashforge_creator5` na
 Bei neuer IP-Adresse oder geändertem Check Code in der Integrationskachel **⋮ → Neu konfigurieren** wählen. Die Seriennummer bleibt die Gerätekennung.
 
 Die LAN-Schnittstelle basiert auf der öffentlich dokumentierten [Creator-5-API](https://github.com/Parallel-7/flashforge-api-docs/wiki/Creator-5-Series).
+
+## Druckköpfe manuell vorheizen
+
+Am Druckergerät in Home Assistant gibt es für T1 bis T4 je eine Schaltfläche zum Vorheizen und zum Ausschalten der Heizung. Über **Vorheiztemperatur** wählst du einen gemeinsamen Sollwert von 150 bis 300 °C. Standard sind 200 °C. Home Assistant speichert den Wert und überträgt ihn erst, wenn du eine Vorheiz-Schaltfläche drückst. Jeder Befehl betrifft nur den ausgewählten Druckkopf und setzt voraus, dass der Drucker frei ist.
+
+Beim Vorheizen am Drucker bleiben und am Bedienfeld prüfen, ob der gewählte Druckkopf nach dem Ausschalten wieder einen Sollwert von 0 °C meldet. Bei einem Verbindungsabbruch die Heizung direkt am Drucker ausschalten.
+
+### Optionaler Abschalttimer
+
+Die Integration startet keinen Timer. Wer einen benötigt, kann in Home Assistant eine eigene Automation mit der Aktion `button.press` zum Vorheizen, einer Verzögerung und `button.press` für die Ausschalt-Schaltfläche desselben Druckkopfs einrichten. Bei einem Ausfall von Home Assistant oder der LAN-Verbindung kann der Ausschaltbefehl ausbleiben.
+
+Die LAN-Schnittstelle der Original-Firmware bietet keinen Befehl zum automatischen Zurückziehen oder Entladen des Filaments.

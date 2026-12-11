@@ -57,6 +57,19 @@
       "chamber": {
         "name": "Chamber temperature"
       }
+    },
+    "button": {
+      "preheat": {
+        "name": "Preheat T{number}"
+      },
+      "turn_off": {
+        "name": "Turn off T{number} heater"
+      }
+    },
+    "number": {
+      "preheat_temperature": {
+        "name": "Preheat temperature"
+      }
     }
   }
 }

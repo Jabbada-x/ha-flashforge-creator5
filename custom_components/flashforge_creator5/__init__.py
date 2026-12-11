@@ -14,7 +14,7 @@ from .api import PrinterClient, PrinterError
 from .const import CONF_CHECK_CODE, CONF_SERIAL_NUMBER, DOMAIN, SCAN_INTERVAL
 
 _LOGGER = logging.getLogger(__name__)
-PLATFORMS = [Platform.SENSOR]
+PLATFORMS = [Platform.SENSOR, Platform.BUTTON, Platform.NUMBER]
 
 
 class PrinterCoordinator(DataUpdateCoordinator[dict[str, Any]]):
