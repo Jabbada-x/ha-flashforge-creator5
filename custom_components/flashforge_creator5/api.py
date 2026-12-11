@@ -1,4 +1,4 @@
-"""Client for the Creator 5 series local status endpoint."""
+"""Client for the Creator 5 series local HTTP interface."""
 
 import asyncio
 from dataclasses import dataclass, field
@@ -29,7 +29,7 @@ class UnsupportedModel(PrinterError):
 
 @dataclass(frozen=True)
 class PrinterClient:
-    """Read printer status using Home Assistant's shared HTTP session."""
+    """Send authenticated LAN requests using Home Assistant's shared HTTP session."""
 
     session: ClientSession = field(repr=False)
     host: str
@@ -38,11 +38,49 @@ class PrinterClient:
 
     async def get_detail(self) -> dict[str, Any]:
         """Return a successful status response, including on firmware with a bad MIME type."""
-        url = URL.build(scheme="http", host=self.host, port=PORT, path="/detail")
+        data = await self._post("/detail")
+        detail = data.get("detail")
+        if not isinstance(detail, dict) or not isinstance(detail.get("status"), str):
+            raise PrinterError("Invalid printer status response")
+        return detail
+
+    async def set_t1_target(self, target: int) -> None:
+        """Change only T1 and verify the printer reports the requested target."""
+        detail = await self.get_detail()
+        if detail["status"].strip().lower() != "ready":
+            raise PrinterError("The printer must be idle before changing T1")
+        await self._post(
+            "/control",
+            payload={
+                "cmd": "temperatureCtl_cmd",
+                "args": {
+                    "platform": -200,
+                    "rightNozzle": -200,
+                    "leftNozzle": -200,
+                    "chamber": -200,
+                    "nozzles": [target, -200, -200, -200],
+                },
+            },
+        )
+        for attempt in range(3):
+            if attempt:
+                await asyncio.sleep(0.5)
+            targets = (await self.get_detail()).get("nozzleTargetTemps")
+            if (
+                isinstance(targets, list)
+                and len(targets) == 4
+                and type(targets[0]) in (int, float)
+                and targets[0] == target
+            ):
+                return
+        raise PrinterError("The printer did not confirm the requested T1 target")
+
+    async def _post(self, path: str, **fields: Any) -> dict[str, Any]:
+        url = URL.build(scheme="http", host=self.host, port=PORT, path=path)
         try:
             async with self.session.post(
                 url,
-                json={"serialNumber": self.serial, "checkCode": self.check_code},
+                json={"serialNumber": self.serial, "checkCode": self.check_code, **fields},
                 timeout=ClientTimeout(total=5),
                 allow_redirects=False,
             ) as response:
@@ -52,7 +90,7 @@ class PrinterClient:
                     raise PrinterError("Unexpected HTTP status from printer")
                 data = await response.json(content_type=None)
         except (ClientError, asyncio.TimeoutError, json.JSONDecodeError, UnicodeError):
-            raise PrinterError("Unable to read printer status") from None
+            raise PrinterError("Unable to communicate with printer") from None
 
         if not isinstance(data, dict):
             raise PrinterError("Invalid printer response")
@@ -61,10 +99,9 @@ class PrinterClient:
             raise InvalidAuth
         if code == -2:
             raise LanModeDisabled
-        detail = data.get("detail")
-        if code != 0 or not isinstance(detail, dict) or not isinstance(detail.get("status"), str):
-            raise PrinterError("Invalid printer status response")
-        return detail
+        if type(code) is not int or code != 0:
+            raise PrinterError("Printer rejected the request")
+        return data
 
 
 def get_model(detail: dict[str, Any]) -> str:
