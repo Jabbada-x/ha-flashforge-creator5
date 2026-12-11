@@ -25,12 +25,12 @@ Bei neuer IP-Adresse oder geändertem Check Code in der Integrationskachel **⋮
 
 Die LAN-Schnittstelle basiert auf der öffentlich dokumentierten [Creator-5-API](https://github.com/Parallel-7/flashforge-api-docs/wiki/Creator-5-Series).
 
-## Entwicklungstest für Druckkopf T1
+## Druckköpfe manuell vorheizen
 
-Kopiere den Ordner `custom_components/flashforge_creator5` aus diesem Branch in die Konfiguration einer separaten Home-Assistant-Testinstanz und starte sie neu. Die Schaltflächen erscheinen am Druckergerät.
+Am Druckergerät in Home Assistant gibt es für T1 bis T4 je eine Schaltfläche zum Vorheizen auf 200 °C und zum Ausschalten der Heizung. Jeder Befehl betrifft nur den ausgewählten Druckkopf und setzt voraus, dass der Drucker frei ist.
 
-1. Stelle sicher, dass der Drucker frei ist, T1 für 200 °C geeignet ist und du am Drucker bleibst. Starte während des Tests keinen Druck.
-2. Drücke **T1 auf 200 °C vorheizen**. Prüfe am Druckerdisplay, ob T1 als Ziel 200 °C meldet und die anderen Sollwerte unverändert bleiben.
-3. Drücke **T1-Heizung ausschalten** und prüfe am Druckerdisplay, ob der T1-Sollwert auf 0 °C zurückgeht.
+Beim Test am Drucker bleiben und am Bedienfeld prüfen, ob der gewählte Druckkopf nach dem Ausschalten wieder einen Sollwert von 0 °C meldet. Bei einem Verbindungsabbruch die Heizung direkt am Drucker ausschalten.
 
-Dieser Teststand hat keinen Timer. Wenn Home Assistant den Befehl nicht bestätigt, der Drucker nicht mehr bereit ist oder die Verbindung abbricht, prüfe T1 direkt am Druckerdisplay und schalte die Heizung dort aus.
+### Optionaler Abschalttimer
+
+Die Integration startet keinen Timer. Wer einen benötigt, kann in Home Assistant eine eigene Automation mit der Aktion `button.press` zum Vorheizen, einer Verzögerung und `button.press` für die Ausschalt-Schaltfläche desselben Druckkopfs einrichten. Die Verzögerung beginnt mit dem Ablauf der Automation. Bei einem Ausfall von Home Assistant oder der LAN-Verbindung kann der Ausschaltbefehl ausbleiben.
