@@ -57,6 +57,14 @@
       "chamber": {
         "name": "Bauraumtemperatur"
       }
+    },
+    "button": {
+      "preheat_t1": {
+        "name": "T1 auf 200 °C vorheizen"
+      },
+      "turn_off_t1": {
+        "name": "T1-Heizung ausschalten"
+      }
     }
   }
 }
