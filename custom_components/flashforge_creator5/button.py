@@ -1,4 +1,4 @@
-"""Experimental, manually operated T1 nozzle temperature controls."""
+"""Experimental, manually operated nozzle temperature controls."""
 
 from asyncio import Lock
 
@@ -14,7 +14,7 @@ from . import PrinterCoordinator
 from .api import PrinterError
 from .const import CONF_MODEL, DOMAIN
 
-T1_PREHEAT_CELSIUS = 200
+PREHEAT_CELSIUS = 200
 PARALLEL_UPDATES = 1
 
 
@@ -23,18 +23,17 @@ async def async_setup_entry(
     entry: ConfigEntry[PrinterCoordinator],
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    """Expose the manual T1 controls on the existing printer device."""
+    """Expose the manual toolhead controls on the existing printer device."""
     lock = Lock()
     async_add_entities(
-        [
-            T1Button(entry, lock, "preheat_t1", T1_PREHEAT_CELSIUS),
-            T1Button(entry, lock, "turn_off_t1", 0),
-        ]
+        NozzleButton(entry, lock, tool, action, target)
+        for tool in range(1, 5)
+        for action, target in (("preheat", PREHEAT_CELSIUS), ("turn_off", 0))
     )
 
 
-class T1Button(CoordinatorEntity[PrinterCoordinator], ButtonEntity):
-    """Send and verify a single T1 target change."""
+class NozzleButton(CoordinatorEntity[PrinterCoordinator], ButtonEntity):
+    """Send and verify a single toolhead target change."""
 
     _attr_has_entity_name = True
 
@@ -42,14 +41,17 @@ class T1Button(CoordinatorEntity[PrinterCoordinator], ButtonEntity):
         self,
         entry: ConfigEntry[PrinterCoordinator],
         lock: Lock,
-        key: str,
+        tool: int,
+        action: str,
         target: int,
     ) -> None:
         super().__init__(entry.runtime_data)
         self._lock = lock
+        self._tool = tool
         self._target = target
-        self._attr_translation_key = key
-        self._attr_unique_id = f"{entry.unique_id}_{key}"
+        self._attr_translation_key = action
+        self._attr_translation_placeholders = {"number": str(tool)}
+        self._attr_unique_id = f"{entry.unique_id}_{action}_t{tool}"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, entry.unique_id)},
             manufacturer="FlashForge",
@@ -61,9 +63,9 @@ class T1Button(CoordinatorEntity[PrinterCoordinator], ButtonEntity):
         """Apply the target after a fresh check that the printer is idle."""
         async with self._lock:
             try:
-                await self.coordinator.client.set_t1_target(self._target)
+                await self.coordinator.client.set_nozzle_target(self._tool, self._target)
             except PrinterError as err:
                 raise HomeAssistantError(
-                    f"{err}. Check T1 at the printer panel and turn it off there if needed."
+                    f"{err}. Check T{self._tool} at the printer panel and turn it off there if needed."
                 ) from err
             await self.coordinator.async_request_refresh()
