@@ -57,6 +57,14 @@
       "chamber": {
         "name": "Chamber temperature"
       }
+    },
+    "button": {
+      "preheat_t1": {
+        "name": "Preheat T1 to 200 °C"
+      },
+      "turn_off_t1": {
+        "name": "Turn off T1 heater"
+      }
     }
   }
 }
