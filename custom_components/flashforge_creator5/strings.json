@@ -62,6 +62,15 @@
       },
       "tool_target": {
         "name": "Tool {number} target temperature"
+      },
+      "total_print_time": {
+        "name": "Total print time"
+      },
+      "total_filament": {
+        "name": "Total filament used"
+      },
+      "elapsed_print_time": {
+        "name": "Elapsed print time"
       }
     },
     "button": {

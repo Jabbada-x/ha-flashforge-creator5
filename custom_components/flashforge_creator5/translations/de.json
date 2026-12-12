@@ -62,6 +62,15 @@
       },
       "tool_target": {
         "name": "Solltemperatur Druckkopf {number}"
+      },
+      "total_print_time": {
+        "name": "Gesamtdruckzeit"
+      },
+      "total_filament": {
+        "name": "Gesamter Filamentverbrauch"
+      },
+      "elapsed_print_time": {
+        "name": "Vergangene Druckzeit"
       }
     },
     "button": {
