@@ -47,6 +47,20 @@ SENSORS = (
         )
         for index in range(4)
     ),
+    PrinterSensorDescription(
+        key="bed_target", translation_key="bed_target", field="platTargetTemp",
+        device_class=SensorDeviceClass.TEMPERATURE,
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+    ),
+    *(
+        PrinterSensorDescription(
+            key=f"tool_{index + 1}_target", translation_key="tool_target",
+            field="nozzleTargetTemps", index=index,
+            device_class=SensorDeviceClass.TEMPERATURE,
+            native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+        )
+        for index in range(4)
+    ),
 )
 
 CHAMBER = PrinterSensorDescription(
