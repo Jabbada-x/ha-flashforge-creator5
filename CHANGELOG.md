@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4b1
+
+- Gesamtdruckzeit in Minuten und gesamter Filamentverbrauch in Metern als Sensoren mit Langzeitstatistiken.
+- Vergangene Druckzeit des aktuellen Auftrags als eigener Sensor in Sekunden.
+
 ## 0.1.3
 
 - Live-Kamera über den lokalen MJPEG-Stream des Druckers.

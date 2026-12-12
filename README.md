@@ -4,7 +4,8 @@
 
 Die Integration liest den Druckstatus eines FlashForge Creator 5 oder Creator 5 Pro über die lokale HTTP-Schnittstelle. Sie fragt alle Sensoren gemeinsam alle 15 Sekunden ab.
 
-- Druckstatus, Dateiname, Druckfortschritt und verbleibende Druckzeit
+- Druckstatus, Dateiname, Druckfortschritt sowie vergangene und verbleibende Druckzeit
+- Gesamtdruckzeit und gesamter Filamentverbrauch in Metern mit Home-Assistant-Langzeitstatistiken
 - Ist- und Solltemperatur des Druckbetts und der vier Druckköpfe
 - Live-Kamera und Bauraumlicht als Schalter
 - Bauraumtemperatur beim Creator 5 Pro
@@ -26,6 +27,10 @@ Bei manueller Installation den Ordner `custom_components/flashforge_creator5` na
 Bei neuer IP-Adresse oder geändertem Check Code in der Integrationskachel **⋮ → Neu konfigurieren** wählen. Die Seriennummer bleibt die Gerätekennung.
 
 Die LAN-Schnittstelle basiert auf der öffentlich dokumentierten [Creator-5-API](https://github.com/Parallel-7/flashforge-api-docs/wiki/Creator-5-Series).
+
+## Druckstatistiken
+
+Die **Gesamtdruckzeit** (Minuten) und der **gesamte Filamentverbrauch** (Meter über alle Druckköpfe) übernehmen die Gesamtzähler des Druckers. Die **vergangene Druckzeit** (Sekunden) bezieht sich auf den aktuellen Auftrag. Fehlende Messwerte werden als **Unbekannt** angezeigt.
 
 ## Live-Kamera, Bauraumlicht und Solltemperaturen
 

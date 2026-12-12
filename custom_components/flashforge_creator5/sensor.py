@@ -4,9 +4,14 @@ from dataclasses import dataclass
 from math import isfinite
 from typing import Any
 
-from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorEntityDescription
+from homeassistant.components.sensor import (
+    SensorDeviceClass,
+    SensorEntity,
+    SensorEntityDescription,
+    SensorStateClass,
+)
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import PERCENTAGE, UnitOfTemperature, UnitOfTime
+from homeassistant.const import PERCENTAGE, UnitOfLength, UnitOfTemperature, UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -60,6 +65,29 @@ SENSORS = (
             native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         )
         for index in range(4)
+    ),
+    PrinterSensorDescription(
+        key="total_print_time",
+        translation_key="total_print_time",
+        field="cumulativePrintTime",
+        device_class=SensorDeviceClass.DURATION,
+        native_unit_of_measurement=UnitOfTime.MINUTES,
+        state_class=SensorStateClass.TOTAL_INCREASING,
+    ),
+    PrinterSensorDescription(
+        key="total_filament",
+        translation_key="total_filament",
+        field="cumulativeFilament",
+        device_class=SensorDeviceClass.DISTANCE,
+        native_unit_of_measurement=UnitOfLength.METERS,
+        state_class=SensorStateClass.TOTAL_INCREASING,
+    ),
+    PrinterSensorDescription(
+        key="elapsed_print_time",
+        translation_key="elapsed_print_time",
+        field="printDuration",
+        device_class=SensorDeviceClass.DURATION,
+        native_unit_of_measurement=UnitOfTime.SECONDS,
     ),
 )
 
