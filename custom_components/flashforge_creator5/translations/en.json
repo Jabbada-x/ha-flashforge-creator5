@@ -56,6 +56,12 @@
       },
       "chamber": {
         "name": "Chamber temperature"
+      },
+      "bed_target": {
+        "name": "Bed target temperature"
+      },
+      "tool_target": {
+        "name": "Tool {number} target temperature"
       }
     },
     "button": {
@@ -69,6 +75,16 @@
     "number": {
       "preheat_temperature": {
         "name": "Preheat temperature"
+      }
+    },
+    "camera": {
+      "printer_camera": {
+        "name": "Live camera"
+      }
+    },
+    "switch": {
+      "chamber_light": {
+        "name": "Chamber light"
       }
     }
   }

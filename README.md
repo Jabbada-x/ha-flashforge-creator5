@@ -5,7 +5,8 @@
 Die Integration liest den Druckstatus eines FlashForge Creator 5 oder Creator 5 Pro über die lokale HTTP-Schnittstelle. Sie fragt alle Sensoren gemeinsam alle 15 Sekunden ab.
 
 - Druckstatus, Dateiname, Druckfortschritt und verbleibende Druckzeit
-- Isttemperatur des Druckbetts und der vier Druckköpfe
+- Ist- und Solltemperatur des Druckbetts und der vier Druckköpfe
+- Live-Kamera und Bauraumlicht als Schalter
 - Bauraumtemperatur beim Creator 5 Pro
 - Manuelles Vorheizen und Ausschalten der Heizungen T1 bis T4
 
@@ -25,6 +26,10 @@ Bei manueller Installation den Ordner `custom_components/flashforge_creator5` na
 Bei neuer IP-Adresse oder geändertem Check Code in der Integrationskachel **⋮ → Neu konfigurieren** wählen. Die Seriennummer bleibt die Gerätekennung.
 
 Die LAN-Schnittstelle basiert auf der öffentlich dokumentierten [Creator-5-API](https://github.com/Parallel-7/flashforge-api-docs/wiki/Creator-5-Series).
+
+## Live-Kamera, Bauraumlicht und Solltemperaturen
+
+Die Kamera und der Lichtschalter erscheinen am Druckergerät. Für das Livebild muss Home Assistant den Drucker zusätzlich über TCP-Port 8080 erreichen können. Die fünf Solltemperatur-Sensoren zeigen die vom Drucker gemeldeten Werte für T1 bis T4 und das Druckbett, einschließlich Änderungen am Bedienfeld.
 
 ## Druckköpfe manuell vorheizen
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3b1
+
+- Live-Kamera über den lokalen MJPEG-Stream des Druckers.
+- Schalter für das Bauraumlicht mit Rückmeldung vom Drucker.
+- Solltemperatur-Sensoren für T1 bis T4 und das Druckbett.
+
 ## 0.1.2
 
 - T1 bis T4 lassen sich am Druckergerät einzeln vorheizen und ausschalten. Der Drucker muss dafür frei sein.

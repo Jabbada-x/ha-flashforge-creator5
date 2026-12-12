@@ -81,6 +81,20 @@ class PrinterClient:
                 return
         raise PrinterError(f"The printer did not confirm the requested T{tool} target")
 
+    async def set_light(self, enabled: bool) -> None:
+        """Change the chamber light and confirm its reported state."""
+        status = "open" if enabled else "close"
+        await self._post(
+            "/control",
+            payload={"cmd": "lightControl_cmd", "args": {"status": status}},
+        )
+        for attempt in range(3):
+            if attempt:
+                await asyncio.sleep(0.5)
+            if (await self.get_detail()).get("lightStatus") == status:
+                return
+        raise PrinterError("The printer did not confirm the requested light state")
+
     async def _post(self, path: str, **fields: Any) -> dict[str, Any]:
         url = URL.build(scheme="http", host=self.host, port=PORT, path=path)
         try:

@@ -56,6 +56,12 @@
       },
       "chamber": {
         "name": "Bauraumtemperatur"
+      },
+      "bed_target": {
+        "name": "Solltemperatur Druckbett"
+      },
+      "tool_target": {
+        "name": "Solltemperatur Druckkopf {number}"
       }
     },
     "button": {
@@ -69,6 +75,16 @@
     "number": {
       "preheat_temperature": {
         "name": "Vorheiztemperatur"
+      }
+    },
+    "camera": {
+      "printer_camera": {
+        "name": "Live-Kamera"
+      }
+    },
+    "switch": {
+      "chamber_light": {
+        "name": "Bauraumlicht"
       }
     }
   }
